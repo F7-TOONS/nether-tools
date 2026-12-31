@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Custom Totem Generator | Nether Tools</title>
+
+    <link rel="icon" type="image/png" href="../../../logo.png">
+    <meta name="theme-color" content="#111111">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            background:
+                radial-gradient(
+                    circle at center,
+                    #700000 0%,
+                    #450000 35%,
+                    #1b0000 70%,
+                    #000000 100%
+                );
+            background-attachment: fixed;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 15px;
+        }
+
+        header img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        header h1 {
+            font-size: clamp(25px, 5vw, 43px);
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        main {
+            width: 92%;
+            max-width: 650px;
+            margin: 25px auto 60px;
+        }
+
+        .generator {
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid #800000;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #bdbdbd;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .upload-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 155px;
+            padding: 20px;
+            border: 2px dashed #850000;
+            border-radius: 10px;
+            background: rgba(70, 0, 0, 0.15);
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .upload-box:hover {
+            border-color: #ff3333;
+            background: rgba(100, 0, 0, 0.2);
+        }
+
+        .upload-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .upload-box strong {
+            font-size: 15px;
+        }
+
+        .upload-box small {
+            color: #999;
+            margin-top: 7px;
+        }
+
+        #skinInput {
+            display: none;
+        }
+
+        #skinPreview {
+            display: none;
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            image-rendering: pixelated;
+            margin-bottom: 10px;
+            border: 1px solid #700000;
+            border-radius: 6px;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px;
+            background: #191919;
+            border: 1px solid #333;
+            border-radius: 9px;
+        }
+
+        .toggle-info strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .toggle-info small {
+            display: block;
+            color: #999;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        .switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #444;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .switch input:checked + .slider {
+            background: #b00000;
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(22px);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 13px;
+            color: white;
+            background: #191919;
+            border: 1px solid #444;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus {
+            border-color: #b00000;
+        }
+
+        .download-button {
+            width: 100%;
+            padding: 15px;
+            color: white;
+            background: #a00000;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .download-button:hover {
+            background: #d00000;
+        }
+
+        .download-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #status {
+            min-height: 20px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        .error {
+            color: #ff7777 !important;
+        }
+
+        .success {
+            color: #75e895 !important;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        @media (max-width: 450px) {
+            .generator {
+                padding: 18px;
+            }
+
+            header img {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="../../../logo.png" alt="Nether Tools Logo">
+    <h1>NETHER TOOLS</h1>
+</header>
+
+<main>
+    <div class="generator">
+
+        <h2>Custom Totem Generator</h2>
+
+        <p class="description">
+            Make a custom 3d totem in game with your skin.
+        </p>
+
+        <!-- SKIN IMPORT -->
+        <div class="field">
+            <label class="field-label">Minecraft Skin</label>
+
+            <label class="upload-box" for="skinInput">
+
+                <img id="skinPreview" alt="Skin preview">
+
+                <span class="upload-icon" id="uploadIcon">📁</span>
+
+                <strong id="uploadText">Click to import your skin</strong>
+
+                <small id="uploadInfo">
+                    PNG format · 64×64 or 128×128
+                </small>
+
+            </label>
+
+            <input
+                type="file"
+                id="skinInput"
+                accept="image/png"
+            >
+        </div>
+
+        <!-- TINY MODE -->
+        <div class="field">
+            <div class="toggle-row">
+
+                <div class="toggle-info">
+                    <strong>Tiny mode</strong>
+                    <small>Use the tiny totem model.</small>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="tinyMode">
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+        </div>
+
+        <!-- MINECRAFT NAME -->
+        <div class="field">
+            <label class="field-label" for="minecraftName">
+                Minecraft Username
+            </label>
+
+            <input
+                type="text"
+                id="minecraftName"
+                placeholder="Enter your Minecraft name... You can use color codes (§) too"
+                maxlength="16"
+                autocomplete="off"
+            >
+        </div>
+
+        <!-- DOWNLOAD -->
+        <button class="download-button" id="downloadButton">
+            DOWNLOAD
+        </button>
+
+        <p id="status"></p>
+
+    </div>
+</main>
+
+<footer>
+    Nether Tools
+</footer>
+
+<script>
+    const skinInput = document.getElementById("skinInput");
+    const skinPreview = document.getElementById("skinPreview");
+    const uploadIcon = document.getElementById("uploadIcon");
+    const uploadText = document.getElementById("uploadText");
+    const uploadInfo = document.getElementById("uploadInfo");
+
+    const tinyMode = document.getElementById("tinyMode");
+    const minecraftName = document.getElementById("minecraftName");
+    const downloadButton = document.getElementById("downloadButton");
+    const status = document.getElementById("status");
+
+    let selectedSkin = null;
+
+    function setStatus(message, type = "") {
+        status.textContent = message;
+        status.className = type;
+    }
+
+    // IMPORT SKIN
+    skinInput.addEventListener("change", async () => {
+        const file = skinInput.files[0];
+
+        if (!file) return;
+
+        if (file.type !== "image/png") {
+            setStatus("Please select a PNG image.", "error");
+            skinInput.value = "";
+            return;
+        }
+
+        try {
+            const image = new Image();
+            const imageURL = URL.createObjectURL(file);
+
+            image.src = imageURL;
+
+            await new Promise((resolve, reject) => {
+                image.onload = resolve;
+                image.onerror = reject;
+            });
+
+            const validDimensions =
+                (image.width === 64 && image.height === 64) ||
+                (image.width === 128 && image.height === 128);
+
+            URL.revokeObjectURL(imageURL);
+
+            if (!validDimensions) {
+                setStatus(
+                    "Skin must be 64×64 or 128×128 pixels.",
+                    "error"
+                );
+
+                skinInput.value = "";
+                selectedSkin = null;
+                return;
+            }
+
+            selectedSkin = file;
+
+            skinPreview.src = URL.createObjectURL(file);
+            skinPreview.style.display = "block";
+
+            uploadIcon.style.display = "none";
+            uploadText.textContent = file.name;
+
+            uploadInfo.textContent =
+                image.width + "×" + image.height + " pixels";
+
+            setStatus("Skin imported successfully.", "success");
+
+        } catch (error) {
+            selectedSkin = null;
+            setStatus("Unable to read this image.", "error");
+        }
+    });
+
+    // GENERATE UUID V4
+    function generateUUID() {
+        if (crypto.randomUUID) {
+            return crypto.randomUUID();
+        }
+
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+        const hex = [...bytes].map(b =>
+            b.toString(16).padStart(2, "0")
+        );
+
+        return (
+            hex.slice(0, 4).join("") + "-" +
+            hex.slice(4, 6).join("") + "-" +
+            hex.slice(6, 8).join("") + "-" +
+            hex.slice(8, 10).join("") + "-" +
+            hex.slice(10, 16).join("")
+        );
+    }
+
+    // DOWNLOAD PACK
+    downloadButton.addEventListener("click", async () => {
+
+        if (!selectedSkin) {
+            setStatus("Please import a Minecraft skin first.", "error");
+            return;
+        }
+
+        const name = minecraftName.value.trim();
+
+        if (!name) {
+            setStatus("Please enter your Minecraft username.", "error");
+            return;
+        }
+
+        if (!/^[A-Za-z0-9_]{1,16}$/.test(name)) {
+            setStatus("Invalid Minecraft username.", "error");
+            return;
+        }
+
+        if (typeof JSZip === "undefined") {
+            setStatus("ZIP library could not be loaded.", "error");
+            return;
+        }
+
+        downloadButton.disabled = true;
+        downloadButton.textContent = "GENERATING...";
+        setStatus("Preparing your totem pack...");
+
+        try {
+            const basePath = "../../../default-files/";
+
+            const zipPath = tinyMode.checked
+                ? basePath + "totem/tiny.zip"
+                : basePath + "totem/normal.zip";
+
+            // LOAD BASE ZIP
+            const response = await fetch(zipPath);
+
+            if (!response.ok) {
+                throw new Error("Could not load the totem template.");
+            }
+
+            const zipData = await response.arrayBuffer();
+
+            const zip = await JSZip.loadAsync(zipData);
+
+            // CUSTOM MANIFEST
+            const manifest = {
+                format_version: 2,
+
+                header: {
+                    name: name + "'s totem pack by §mNether Tools",
+                    description:
+                        "Make a custom 3d totem in game with your skin.",
+                    uuid: generateUUID(),
+                    version: [1, 0, 0],
+                    min_engine_version: [1, 21, 0]
+                },
+
+                modules: [
+                    {
+                        type: "resources",
+                        uuid: generateUUID(),
+                        version: [1, 0, 0]
+                    }
+                ]
+            };
+
+            // ADD MANIFEST TO ZIP ROOT
+            zip.file(
+                "manifest.json",
+                JSON.stringify(manifest, null, 2)
+            );
+
+            // ADD SPLASHES TO ZIP ROOT
+            const splashesResponse = await fetch(
+                basePath + "splashes.json"
+            );
+
+            if (!splashesResponse.ok) {
+                throw new Error("Could not load splashes.json.");
+            }
+
+            const splashesData = await splashesResponse.arrayBuffer();
+
+            zip.file("splashes.json", splashesData);
+
+            // ADD PLAYER SKIN
+            const skinData = await selectedSkin.arrayBuffer();
+
+            zip.file(
+                "textures/entity/totem_player.png",
+                skinData
+            );
+
+            // GENERATE ZIP
+            const output = await zip.generateAsync({
+                type: "blob",
+                compression: "DEFLATE",
+                compressionOptions: {
+                    level: 6
+                }
+            });
+
+            // DOWNLOAD
+            const downloadURL = URL.createObjectURL(output);
+
+            const link = document.createElement("a");
+            link.href = downloadURL;
+            link.download = name + "-totem-pack.mcpack";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(() => URL.revokeObjectURL(downloadURL), 1000);
+
+            setStatus("Your totem pack is ready!", "success");
+
+        } catch (error) {
+            console.error(error);
+            setStatus(
+                "Generation failed: " + error.message,
+                "error"
+            );
+        } finally {
+            downloadButton.disabled = false;
+            downloadButton.textContent = "DOWNLOAD";
+        }
+    });
+</script>
+
+</body>
+</html>
