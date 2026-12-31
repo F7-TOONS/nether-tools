@@ -1,4 +1,4 @@
-const CACHE_NAME = "nether-client-v1";
+const CACHE_NAME = "nether-client-v1.1";
 
 const APP_FILES = [
     "./",
