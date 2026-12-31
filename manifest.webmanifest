@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Nether Client",
-  "short_name": "Nether Client",
-  "description": "Nether Client - Minecraft Bedrock Edition",
+  "name": "Nether Tools",
+  "short_name": "Nether Tools",
+  "description": "Nether Tools - Free Tools for Minecraft Bedrock Edition",
   "lang": "it-IT",
 
   "start_url": "./",
