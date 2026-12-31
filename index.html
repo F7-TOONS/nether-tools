@@ -1,78 +1,78 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#160000">
-    <meta name="description" content="Nether Tools - Minecraft Bedrock Edition tools and generators.">
+    <title>Nether Tools</title>
 
     <link rel="icon" type="image/png" href="./logo.png">
     <link rel="apple-touch-icon" href="./logo.png">
     <link rel="manifest" href="./manifest.webmanifest">
 
-    <title>Nether Tools</title>
+    <meta name="theme-color" content="#111111">
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
             min-height: 100vh;
-            background: radial-gradient(
-                ellipse at center,
-                #650000 0%,
-                #350000 32%,
-                #160000 62%,
-                #000000 100%
-            );
-            background-attachment: fixed;
-            color: #ffffff;
             font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            background:
+                radial-gradient(
+                    circle at center,
+                    #700000 0%,
+                    #450000 35%,
+                    #1b0000 70%,
+                    #000000 100%
+                );
+            background-attachment: fixed;
         }
 
-        .header {
-            text-align: center;
-            padding: 55px 20px 35px;
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 35px 15px;
         }
 
-        .header img {
-            width: 90px;
-            height: 90px;
+        header img {
+            width: 85px;
+            height: 85px;
             object-fit: contain;
-            display: block;
-            margin: 0 auto 15px;
         }
 
-        .header h1 {
-            margin: 0;
-            font-size: clamp(32px, 6vw, 55px);
+        header h1 {
+            font-size: clamp(28px, 5vw, 48px);
             font-weight: 900;
-            letter-spacing: 5px;
+            letter-spacing: 3px;
         }
 
-        .container {
-            width: min(1200px, 92%);
-            margin: 0 auto;
-            padding-bottom: 70px;
+        main {
+            width: 92%;
+            max-width: 1250px;
+            margin: auto;
+            padding-bottom: 60px;
         }
 
-        .section {
-            margin-top: 45px;
+        section {
+            margin-bottom: 45px;
         }
 
         .section-title {
             font-size: 23px;
             font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid rgba(255, 40, 40, 0.55);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #a00000;
+            letter-spacing: 1px;
         }
 
         .grid {
@@ -86,15 +86,14 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 185px;
-            padding: 20px 14px;
-
-            color: white;
+            min-height: 175px;
+            padding: 15px;
             text-decoration: none;
+            color: white;
             text-align: center;
 
-            background: rgba(15, 5, 5, 0.78);
-            border: 1px solid rgba(255, 50, 50, 0.25);
+            background: rgba(15, 15, 15, 0.88);
+            border: 1px solid #700000;
             border-radius: 12px;
 
             transition:
@@ -105,52 +104,44 @@
 
         .tool:hover {
             transform: translateY(-5px);
-            border-color: #ff3333;
-            background: rgba(75, 0, 0, 0.85);
+            border-color: #ff2222;
+            background: rgba(45, 0, 0, 0.95);
         }
 
         .tool img {
-            width: 85px;
-            height: 85px;
+            width: 100%;
+            max-width: 115px;
+            height: 100px;
             object-fit: contain;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .tool-name {
             font-size: 15px;
             font-weight: 700;
-            line-height: 1.4;
+            line-height: 1.35;
         }
 
         .text-tool {
-            min-height: 100px;
-            font-size: 16px;
+            min-height: 110px;
         }
 
         .coming-soon {
             opacity: 0.55;
-            cursor: default;
+            cursor: not-allowed;
+            border-style: dashed;
         }
 
         .coming-soon:hover {
             transform: none;
-            border-color: rgba(255, 50, 50, 0.25);
-            background: rgba(15, 5, 5, 0.78);
-        }
-
-        .coming-label {
-            display: block;
-            margin-top: 8px;
-            color: #ff5555;
-            font-size: 11px;
-            letter-spacing: 2px;
-            font-weight: 800;
+            border-color: #700000;
+            background: rgba(15, 15, 15, 0.88);
         }
 
         footer {
             text-align: center;
-            padding: 25px;
-            color: #777777;
+            padding: 20px;
+            color: #888;
             font-size: 12px;
         }
 
@@ -166,17 +157,21 @@
             }
 
             .tool {
-                min-height: 155px;
-                padding: 14px 8px;
+                min-height: 145px;
+                padding: 10px;
             }
 
             .tool img {
-                width: 65px;
-                height: 65px;
+                height: 80px;
             }
 
             .tool-name {
                 font-size: 13px;
+            }
+
+            header img {
+                width: 65px;
+                height: 65px;
             }
         }
     </style>
@@ -184,99 +179,90 @@
 
 <body>
 
-    <header class="header">
+    <header>
         <img src="./logo.png" alt="Nether Tools Logo">
-
         <h1>NETHER TOOLS</h1>
     </header>
 
-    <main class="container">
+    <main>
 
         <!-- RESOURCE PACK GENERATORS -->
-
-        <section class="section">
-
-            <h2 class="section-title">
-                Resource Packs Generators
-            </h2>
+        <section>
+            <h2 class="section-title">RESOURCE PACK GENERATORS</h2>
 
             <div class="grid">
 
                 <a class="tool" href="#">
-                    <img src="./img/custom-totem-generator.png" alt="">
+                    <img src="./textures/custom-totem-generator.png"
+                         alt="Custom Totem Generator">
                     <span class="tool-name">Custom Totem Generator</span>
                 </a>
 
                 <a class="tool" href="#">
-                    <img src="./img/custom-hud-generator.png" alt="">
+                    <img src="./textures/custom-hud-generator.png"
+                         alt="Custom HUD Generator">
                     <span class="tool-name">Custom HUD Generator</span>
                 </a>
 
                 <a class="tool" href="#">
-                    <img src="./img/emoji-pack-generator.png" alt="">
+                    <img src="./textures/emoji-pack-generator.png"
+                         alt="Emoji Pack Generator">
                     <span class="tool-name">Emoji Pack Generator</span>
                 </a>
 
                 <a class="tool" href="#">
-                    <img src="./img/armor-stand-skin-generators.png" alt="">
+                    <img src="./textures/armor-stand-skin-generators.png"
+                         alt="Armor Stand Skins Generator">
                     <span class="tool-name">Armor Stand Skins Generator</span>
                 </a>
 
                 <a class="tool" href="#">
-                    <img src="./img/disc-audio-generator.png" alt="">
+                    <img src="./textures/disc-audio-generator.png"
+                         alt="Music Disc Audio Generator">
                     <span class="tool-name">Custom Music Disc Audio Generator</span>
                 </a>
 
                 <a class="tool" href="#">
-                    <img src="./img/names-generator.png" alt="">
+                    <img src="./textures/names-generator.png"
+                         alt="Custom Item Names Generator">
                     <span class="tool-name">Custom Item Names Generator</span>
                 </a>
 
             </div>
         </section>
 
-
         <!-- SKINS -->
-
-        <section class="section">
-
-            <h2 class="section-title">
-                Skins
-            </h2>
+        <section>
+            <h2 class="section-title">SKINS</h2>
 
             <div class="grid">
 
                 <a class="tool" href="#">
-                    <img src="./img/skins.png" alt="">
+                    <img src="./textures/skins.png" alt="Skin Pack Builder">
                     <span class="tool-name">Skin Pack Builder</span>
                 </a>
 
                 <a class="tool" href="#">
-                    <img src="./img/capes.png" alt="">
+                    <img src="./textures/capes.png" alt="Cape Pack Builder">
                     <span class="tool-name">Cape Pack Builder</span>
                 </a>
 
                 <a class="tool" href="#">
-                    <img src="./img/catcher.png" alt="">
+                    <img src="./textures/catcher.png" alt="Skin Catcher">
                     <span class="tool-name">Skin Catcher</span>
                 </a>
 
                 <a class="tool" href="#">
-                    <img src="./img/skin-builder.png" alt="">
+                    <img src="./textures/skin-builder.png" alt="Skin Overlay Builder">
                     <span class="tool-name">Skin Overlay Builder</span>
                 </a>
 
             </div>
         </section>
 
-
         <!-- DEVELOPING -->
-
-        <section class="section">
-
-            <h2 class="section-title">
-                Developing
-            </h2>
+        <section>
+            <h2 class="section-title">DEVELOPING</h2>
 
             <div class="grid">
 
@@ -294,26 +280,19 @@
 
                 <div class="tool text-tool coming-soon">
                     <span class="tool-name">Coming Soon</span>
-                    <span class="coming-label">COMING SOON</span>
                 </div>
 
             </div>
         </section>
 
-
         <!-- MORE TOOLS -->
-
-        <section class="section">
-
-            <h2 class="section-title">
-                More Tools
-            </h2>
+        <section>
+            <h2 class="section-title">MORE TOOLS</h2>
 
             <div class="grid">
 
-                <div class="tool coming-soon">
+                <div class="tool text-tool coming-soon">
                     <span class="tool-name">Coming Soon</span>
-                    <span class="coming-label">COMING SOON</span>
                 </div>
 
             </div>
@@ -322,8 +301,22 @@
     </main>
 
     <footer>
-        NETHER TOOLS
+        Nether Tools
     </footer>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js")
+                    .catch(error => {
+                        console.error(
+                            "Service Worker registration failed:",
+                            error
+                        );
+                    });
+            });
+        }
+    </script>
 
 </body>
 </html>
