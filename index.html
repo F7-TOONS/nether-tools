@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#160000">
+    <meta name="description" content="Nether Tools - Minecraft Bedrock Edition tools and generators.">
+
+    <link rel="icon" type="image/png" href="./logo.png">
+    <link rel="apple-touch-icon" href="./logo.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+
+    <title>Nether Tools</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(
+                ellipse at center,
+                #650000 0%,
+                #350000 32%,
+                #160000 62%,
+                #000000 100%
+            );
+            background-attachment: fixed;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .header {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .header img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 15px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: clamp(32px, 6vw, 55px);
+            font-weight: 900;
+            letter-spacing: 5px;
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: 0 auto;
+            padding-bottom: 70px;
+        }
+
+        .section {
+            margin-top: 45px;
+        }
+
+        .section-title {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(255, 40, 40, 0.55);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .tool {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 185px;
+            padding: 20px 14px;
+
+            color: white;
+            text-decoration: none;
+            text-align: center;
+
+            background: rgba(15, 5, 5, 0.78);
+            border: 1px solid rgba(255, 50, 50, 0.25);
+            border-radius: 12px;
+
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .tool:hover {
+            transform: translateY(-5px);
+            border-color: #ff3333;
+            background: rgba(75, 0, 0, 0.85);
+        }
+
+        .tool img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .tool-name {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .text-tool {
+            min-height: 100px;
+            font-size: 16px;
+        }
+
+        .coming-soon {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        .coming-soon:hover {
+            transform: none;
+            border-color: rgba(255, 50, 50, 0.25);
+            background: rgba(15, 5, 5, 0.78);
+        }
+
+        .coming-label {
+            display: block;
+            margin-top: 8px;
+            color: #ff5555;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777777;
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 400px) {
+            .grid {
+                gap: 10px;
+            }
+
+            .tool {
+                min-height: 155px;
+                padding: 14px 8px;
+            }
+
+            .tool img {
+                width: 65px;
+                height: 65px;
+            }
+
+            .tool-name {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <img src="./logo.png" alt="Nether Tools Logo">
+
+        <h1>NETHER TOOLS</h1>
+    </header>
+
+    <main class="container">
+
+        <!-- RESOURCE PACK GENERATORS -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Resource Packs Generators
+            </h2>
+
+            <div class="grid">
+
+                <a class="tool" href="#">
+                    <img src="./img/custom-totem-generator.png" alt="">
+                    <span class="tool-name">Custom Totem Generator</span>
+                </a>
+
+                <a class="tool" href="#">
+                    <img src="./img/custom-hud-generator.png" alt="">
+                    <span class="tool-name">Custom HUD Generator</span>
+                </a>
+
+                <a class="tool" href="#">
+                    <img src="./img/emoji-pack-generator.png" alt="">
+                    <span class="tool-name">Emoji Pack Generator</span>
+                </a>
+
+                <a class="tool" href="#">
+                    <img src="./img/armor-stand-skin-generators.png" alt="">
+                    <span class="tool-name">Armor Stand Skins Generator</span>
+                </a>
+
+                <a class="tool" href="#">
+                    <img src="./img/disc-audio-generator.png" alt="">
+                    <span class="tool-name">Custom Music Disc Audio Generator</span>
+                </a>
+
+                <a class="tool" href="#">
+                    <img src="./img/names-generator.png" alt="">
+                    <span class="tool-name">Custom Item Names Generator</span>
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- SKINS -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Skins
+            </h2>
+
+            <div class="grid">
+
+                <a class="tool" href="#">
+                    <img src="./img/skins.png" alt="">
+                    <span class="tool-name">Skin Pack Builder</span>
+                </a>
+
+                <a class="tool" href="#">
+                    <img src="./img/capes.png" alt="">
+                    <span class="tool-name">Cape Pack Builder</span>
+                </a>
+
+                <a class="tool" href="#">
+                    <img src="./img/catcher.png" alt="">
+                    <span class="tool-name">Skin Catcher</span>
+                </a>
+
+                <a class="tool" href="#">
+                    <img src="./img/skin-builder.png" alt="">
+                    <span class="tool-name">Skin Overlay Builder</span>
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- DEVELOPING -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Developing
+            </h2>
+
+            <div class="grid">
+
+                <a class="tool text-tool" href="#">
+                    <span class="tool-name">Manifest Generator</span>
+                </a>
+
+                <a class="tool text-tool" href="#">
+                    <span class="tool-name">Splashes Generator</span>
+                </a>
+
+                <a class="tool text-tool" href="#">
+                    <span class="tool-name">Loading Messages Generator</span>
+                </a>
+
+                <div class="tool text-tool coming-soon">
+                    <span class="tool-name">Coming Soon</span>
+                    <span class="coming-label">COMING SOON</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MORE TOOLS -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                More Tools
+            </h2>
+
+            <div class="grid">
+
+                <div class="tool coming-soon">
+                    <span class="tool-name">Coming Soon</span>
+                    <span class="coming-label">COMING SOON</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        NETHER TOOLS
+    </footer>
+
+</body>
+</html>
